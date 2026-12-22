@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS Geografi Kelas X - SMA Negeri 29 Maluku Tengah</title>
+    <style>
+        /* Variabel Warna & Tema */
+        :root {
+            --primary: #1e40af;      /* Biru Utama */
+            --primary-dark: #1e3a8a;
+            --primary-light: #dbeafe;
+            --secondary: #059669;    /* Hijau Aksen */
+            --secondary-dark: #047857;
+            --secondary-light: #d1fae5;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Reset & Tipografi Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .nav-btn.teacher-btn {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .nav-btn.teacher-btn:hover {
+            background: var(--secondary-dark);
+            color: white;
+        }
+
+        /* Kontainer Utama */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kartu / Card */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.75rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tombol */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-outline:hover { background: var(--primary-light); }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover { background: #b91c1c; }
+
+        .btn-sm {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Beranda (Hero) */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--secondary-light);
+            color: var(--secondary-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 1.9rem;
+            color: var(--primary-dark);
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin: 1.25rem 0 1.75rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .hero-meta-item {
+            font-size: 0.88rem;
+        }
+
+        .hero-meta-item span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-meta-item strong {
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .hero-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* List Petunjuk */
+        .guide-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .guide-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #f8fafc;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .guide-num {
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Form Identitas */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        /* Layout Halaman Asesmen */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .exam-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: white;
+            padding: 0.9rem 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--border);
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: 1px solid #fde68a;
+        }
+
+        .timer-box.urgent {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .q-badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .q-type {
+            background: var(--secondary-light);
+            color: var(--secondary-dark);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: #0f172a;
+        }
+
+        /* Pilihan Ganda */
+        .options-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.9rem 1.1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            padding-top: 3px;
+            font-size: 0.98rem;
+        }
+
+        /* Textarea Uraian */
+        .essay-input {
+            width: 100%;
+            min-height: 180px;
+            padding: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .essay-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+        }
+
+        .question-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* Navigasi Nomor Soal */
+        .nav-panel {
+            position: sticky;
+            top: 85px;
+        }
+
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .num-btn {
+            aspect-ratio: 1;
+            border: 1.5px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text-main);
+        }
+
+        .num-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .num-btn.answered {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .num-btn.current {
+            border: 2.5px solid var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        /* Tabel Hasil & Guru */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .score-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .score-box .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .score-box .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .score-box.highlight {
+            background: var(--secondary-light);
+            border-color: var(--secondary);
+        }
+
+        .score-box.highlight .value {
+            color: var(--secondary-dark);
+        }
+
+        /* Review Uraian Guru */
+        .review-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            background: #fcfcfd;
+        }
+
+        .rubric-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            margin: 0.75rem 0;
+        }
+
+        .student-ans-box {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            margin: 0.5rem 0 0.9rem;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+
+        /* Modal Kustom (Pengganti alert/confirm) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 450px;
+            width: 100%;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1100;
+        }
+
+        #toast.show { opacity: 1; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background: white;
+            margin-top: 2rem;
+        }
+
+        /* Responsif */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+            .hero-illustration {
+                order: -1;
+            }
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-panel {
+                position: static;
+            }
+        }
+
+        @media print {
+            header, nav, .no-print, footer, #toast {
+                display: none !important;
+            }
+            body { background: white; }
+            .card { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi Utama -->
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- Logo Sederhana SMA / Geografi (SVG Offline) -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SAS Geografi Kelas X</h1>
+                    <p>SMA Negeri 29 Maluku Tengah</p>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="showSection('home')" id="nav-home">Beranda</button>
+                <button class="nav-btn" onclick="showSection('guide')" id="nav-guide">Petunjuk</button>
+                <button class="nav-btn" onclick="showSection('identity')" id="nav-identity">Identitas</button>
+                <button class="nav-btn" onclick="goToExam()" id="nav-exam">Asesmen</button>
+                <button class="nav-btn" onclick="showSection('result')" id="nav-result">Hasil</button>
+                <button class="nav-btn teacher-btn" onclick="openTeacherModal()">Mode Guru</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. BERANDA -->
+        <section id="section-home" class="section active">
+            <div class="card hero">
+                <div>
+                    <span class="badge">OFFLINE MODE • MATERI LITOSFER</span>
+                    <h2>ASESMEN SUMATIF AKHIR SEMESTER</h2>
+                    <p style="color: var(--text-muted); font-size: 1rem;">
+                        Selamat datang di Aplikasi Asesmen Sumatif Akhir Semester (SAS) berbasis web untuk mata pelajaran Geografi Kelas X. Pastikan Anda membaca petunjuk dengan saksama sebelum memulai.
+                    </p>
+                    <div class="hero-meta">
+                        <div class="hero-meta-item">
+                            <span>Sekolah</span>
+                            <strong>SMA Negeri 29 Maluku Tengah</strong>
+                        </div>
+                        <div class="hero-meta-item">
+                            <span>Mata Pelajaran / Kelas</span>
+                            <strong>Geografi / Kelas X (Sepuluh)</strong>
+                        </div>
+                        <div class="hero-meta-item">
+                            <span>Guru Mata Pelajaran</span>
+                            <strong>La Nur Kasim</strong>
+                        </div>
+                        <div class="hero-meta-item">
+                            <span>Jumlah Soal & Waktu</span>
+                            <strong>20 PG + 5 Uraian (90 Menit)</strong>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showSection('identity')">
+                            MULAI ASESMEN
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                        <button class="btn btn-outline" onclick="showSection('guide')">Baca Petunjuk</button>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <!-- Ilustrasi SVG Litosfer (Lapisan Bumi & Pegunungan) -->
+                    <svg viewBox="0 0 360 280" width="100%" style="max-width: 340px;" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="360" height="280" rx="18" fill="#dbeafe"/>
+                        <circle cx="290" cy="55" r="24" fill="#fde047"/>
+                        <!-- Awan -->
+                        <path d="M55 68 Q65 48 85 58 Q105 42 122 58 Q138 58 138 72 L55 72 Z" fill="#ffffff"/>
+                        <!-- Pegunungan & Gunung Api -->
+                        <polygon points="30,175 110,80 185,175" fill="#047857"/>
+                        <polygon points="110,80 94,102 126,102" fill="#e2e8f0"/>
+                        <polygon points="140,175 235,68 330,175" fill="#1e40af"/>
+                        <polygon points="235,68 216,96 254,96" fill="#f8fafc"/>
+                        <!-- Asap Vulkanik -->
+                        <circle cx="235" cy="48" r="10" fill="#cbd5e1" opacity="0.8"/>
+                        <circle cx="248" cy="36" r="13" fill="#e2e8f0" opacity="0.7"/>
+                        <!-- Lapisan Litosfer (Bawah Tanah) -->
+                        <rect x="0" y="175" width="360" height="22" fill="#10b981"/>
+                        <path d="M0 197 Q90 185 180 202 T360 195 L360 228 L0 228 Z" fill="#92400e"/>
+                        <path d="M0 228 Q90 218 180 232 T360 224 L360 280 L0 280 Z" fill="#78350f"/>
+                        <!-- Patahan / Garis Strata -->
+                        <line x1="160" y1="197" x2="145" y2="280" stroke="#fef3c7" stroke-width="2" stroke-dasharray="5,4"/>
+                        <text x="18" y="216" fill="#fef3c7" font-size="11" font-weight="bold">Batuan Sedimen</text>
+                        <text x="18" y="254" fill="#fde68a" font-size="11" font-weight="bold">Batuan Beku & Metamorf</text>
+                        <text x="175" y="254" fill="#fed7aa" font-size="11" font-weight="bold">Struktur Patahan</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PETUNJUK / PANDUAN -->
+        <section id="section-guide" class="section">
+            <div class="card">
+                <h2 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Petunjuk Pengerjaan Asesmen</h2>
+                <p style="color: var(--text-muted);">Harap baca dan pahami seluruh panduan berikut sebelum mengerjakan soal.</p>
+                <ul class="guide-list">
+                    <li><span class="guide-num">1</span><span><strong>Berdoalah</strong> terlebih dahulu sebelum mulai mengerjakan soal.</span></li>
+                    <li><span class="guide-num">2</span><span>Isi <strong>identitas peserta didik</strong> (Nama Lengkap, Kelas, dan Nomor Absen) dengan benar.</span></li>
+                    <li><span class="guide-num">3</span><span>Jumlah soal terdiri atas <strong>20 soal pilihan ganda</strong> (bobot 3,75 poin/soal, maks 75) dan <strong>5 soal uraian</strong> (bobot maks 5 poin/soal, maks 25).</span></li>
+                    <li><span class="guide-num">4</span><span>Pilih <strong>satu jawaban yang paling tepat</strong> pada setiap soal pilihan ganda.</span></li>
+                    <li><span class="guide-num">5</span><span>Jawablah soal uraian dengan <strong>jelas, lengkap, dan sistematis</strong>. Jawaban uraian akan diperiksa oleh guru berdasarkan rubrik penilaian.</span></li>
+                    <li><span class="guide-num">6</span><span>Waktu pengerjaan adalah <strong>90 menit</strong>. Penghitung waktu berjalan mundur secara otomatis saat asesmen dimulai.</span></li>
+                    <li><span class="guide-num">7</span><span>Peserta dapat berpindah dari satu soal ke soal lainnya menggunakan tombol navigasi nomor soal.</span></li>
+                    <li><span class="guide-num">8</span><span>Pastikan seluruh jawaban sudah diperiksa kembali sebelum menekan tombol <strong>SELESAI ASESMEN</strong>.</span></li>
+                    <li><span class="guide-num">9</span><span>Jawaban tersimpan <strong>secara otomatis</strong> menggunakan penyimpanan lokal perangkat (<em>localStorage</em>) selama menggunakan browser yang sama.</span></li>
+                </ul>
+                <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button class="btn btn-outline" onclick="showSection('home')">Kembali</button>
+                    <button class="btn btn-primary" onclick="showSection('identity')">Lanjut ke Identitas Peserta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. IDENTITAS PESERTA -->
+        <section id="section-identity" class="section">
+            <div class="card" style="max-width: 650px; margin: 0 auto;">
+                <h2 style="color: var(--primary-dark); margin-bottom: 0.4rem;">Identitas Peserta Didik</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Lengkapi data diri Anda sebelum memulai pengerjaan soal SAS Geografi Kelas X.</p>
+                
+                <form id="identity-form" onsubmit="startExamFromForm(event)">
+                    <div class="form-group">
+                        <label for="student-name">Nama Lengkap</label>
+                        <input type="text" id="student-name" class="form-control" placeholder="Contoh: Ahmad Pratama" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-class">Kelas</label>
+                        <input type="text" id="student-class" class="form-control" placeholder="Contoh: X Merdeka 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-absent">Nomor Absen</label>
+                        <input type="number" id="student-absent" class="form-control" min="1" max="60" placeholder="Contoh: 12" required>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+                        <button type="button" class="btn btn-outline" onclick="showSection('guide')">Kembali</button>
+                        <button type="submit" class="btn btn-secondary">Simpan & Mulai Asesmen</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN PENGERJAAN ASESMEN -->
+        <section id="section-exam" class="section">
+            <div class="exam-topbar">
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Peserta:</div>
+                    <strong id="exam-student-info" style="color: var(--primary-dark);">-</strong>
+                </div>
+                <div class="timer-box" id="timer-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span id="timer-display">90:00</span>
+                </div>
+            </div>
+
+            <div class="exam-layout">
+                <!-- Area Soal -->
+                <div class="card">
+                    <div class="question-header">
+                        <span class="q-badge" id="q-number-badge">Soal No. 1</span>
+                        <span class="q-type" id="q-type-badge">Pilihan Ganda</span>
+                    </div>
+                    <div id="q-topic-label" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; font-style: italic;"></div>
+                    
+                    <div class="question-text" id="q-text"></div>
+
+                    <!-- Opsi PG -->
+                    <div class="options-list" id="q-options"></div>
+
+                    <!-- Input Uraian -->
+                    <div id="q-essay-container" style="display: none;">
+                        <textarea id="q-essay-input" class="essay-input" placeholder="Tuliskan jawaban uraian Anda dengan jelas, lengkap, dan sistematis di sini..." oninput="saveEssayAnswer()"></textarea>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">✓ Tersimpan otomatis setiap kali Anda mengetik.</p>
+                    </div>
+
+                    <div class="question-footer">
+                        <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()">← Sebelumnya</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Berikutnya →</button>
+                    </div>
+                </div>
+
+                <!-- Panel Navigasi Nomor -->
+                <div class="card nav-panel">
+                    <h3 style="font-size: 1rem; color: var(--primary-dark);">Navigasi Nomor Soal</h3>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Pilihan Ganda (1 - 20)</div>
+                    <div class="num-grid" id="pg-nav-grid"></div>
+                    
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Uraian (21 - 25)</div>
+                    <div class="num-grid" id="essay-nav-grid"></div>
+
+                    <div class="legend">
+                        <div class="legend-item"><span class="dot" style="background: var(--secondary);"></span> Dijawab</div>
+                        <div class="legend-item"><span class="dot" style="background: white; border: 1.5px solid #cbd5e1;"></span> Belum</div>
+                        <div class="legend-item"><span class="dot" style="background: white; border: 2px solid var(--primary);"></span> Aktif</div>
+                    </div>
+
+                    <div style="font-size: 0.85rem; margin-bottom: 1rem; padding: 0.6rem; background: #f8fafc; border-radius: 6px; text-align: center;">
+                        Terjawab: <strong id="answered-count" style="color: var(--secondary-dark);">0</strong> / 25
+                    </div>
+
+                    <button class="btn btn-danger" style="width: 100%;" onclick="confirmFinishExam()">
+                        SELESAI ASESMEN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HALAMAN HASIL ASESMEN (SISWA) -->
+        <section id="section-result" class="section">
+            <div class="card" id="result-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                    <div>
+                        <h2 style="color: var(--primary-dark);">Ringkasan Hasil Asesmen</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">SMA Negeri 29 Maluku Tengah • Geografi Kelas X</p>
+                    </div>
+                    <span class="badge" id="result-status-badge" style="margin: 0;">Belum Selesai</span>
+                </div>
+
+                <div id="result-empty" style="text-align: center; padding: 2.5rem 1rem;">
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Anda belum menyelesaikan asesmen. Silakan isi identitas dan kerjakan soal terlebih dahulu.</p>
+                    <button class="btn btn-primary" onclick="showSection('identity')">Mulai Asesmen</button>
+                </div>
+
+                <div id="result-content" style="display: none;">
+                    <table style="margin-bottom: 1.5rem;">
+                        <tbody>
+                            <tr><th style="width: 35%;">Nama Peserta</th><td id="res-name">-</td></tr>
+                            <tr><th>Kelas</th><td id="res-class">-</td></tr>
+                            <tr><th>Nomor Absen</th><td id="res-absent">-</td></tr>
+                            <tr><th>Jumlah Soal Dijawab</th><td id="res-answered">-</td></tr>
+                            <tr><th>Status Asesmen</th><td id="res-status">-</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="score-grid">
+                        <div class="score-box">
+                            <div class="label">Benar / Salah (PG)</div>
+                            <div class="value" id="res-pg-bs" style="font-size: 1.35rem;">0 / 0</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="label">Skor Pilihan Ganda (Maks 75)</div>
+                            <div class="value" id="res-pg-score">0</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="label">Skor Uraian (Maks 25)</div>
+                            <div class="value" id="res-essay-score" style="font-size: 1.15rem; color: var(--warning);">Menunggu Guru</div>
+                        </div>
+                        <div class="score-box highlight">
+                            <div class="label">Nilai Akhir (Maks 100)</div>
+                            <div class="value" id="res-final-score">-</div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.88rem; color: var(--text-muted); background: #f8fafc; padding: 0.85rem; border-radius: 8px; border-left: 4px solid var(--primary);">
+                        <strong>Catatan:</strong> Kunci jawaban tidak ditampilkan kepada peserta didik. Nilai akhir akan lengkap setelah guru memeriksa dan memberikan skor pada 5 soal uraian melalui <strong>Mode Guru</strong>.
+                    </p>
+
+                    <div class="no-print" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn btn-outline" onclick="window.print()">Cetak Bukti Hasil</button>
+                        <button class="btn btn-secondary" onclick="exportToCSV()">Ekspor Jawaban (CSV) untuk Guru</button>
+                        <button class="btn btn-primary" onclick="openTeacherModal()">Masuk Mode Guru (Nilai Uraian)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PANEL GURU (PENILAIAN URAIAN, KUNCI & EKSPOR) -->
+        <section id="section-teacher" class="section">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                    <div>
+                        <h2 style="color: var(--primary-dark);">Panel Guru: Pemeriksaan & Penilaian</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Guru Mata Pelajaran: La Nur Kasim • SMA Negeri 29 Maluku Tengah</p>
+                    </div>
+                    <div class="no-print" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="window.print()">Cetak Laporan</button>
+                        <button class="btn btn-secondary btn-sm" onclick="exportToCSV()">Ekspor CSV Lengkap</button>
+                        <button class="btn btn-danger btn-sm" onclick="confirmResetAll()">Reset Data Peserta</button>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Skor -->
+                <div class="score-grid">
+                    <div class="score-box">
+                        <div class="label">Peserta</div>
+                        <div class="value" id="t-student-name" style="font-size: 1.1rem;">-</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="label">Skor PG (Otomatis)</div>
+                        <div class="value" id="t-pg-score">0</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="label">Skor Uraian (Manual)</div>
+                        <div class="value" id="t-essay-score">0</div>
+                    </div>
+                    <div class="score-box highlight">
+                        <div class="label">Nilai Akhir</div>
+                        <div class="value" id="t-final-score">0</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-dark); margin: 1.5rem 0 0.75rem;">Penilaian Jawaban Uraian (No. 21 - 25)</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                    Rubrik: <strong>5</strong> = Benar, lengkap, sistematis | <strong>4</strong> = Benar & cukup lengkap | <strong>3</strong> = Sebagian benar | <strong>2</strong> = Kurang lengkap/keliru | <strong>1</strong> = Sangat terbatas | <strong>0</strong> = Tidak menjawab/tidak sesuai.
+                </p>
+                <div id="teacher-essay-reviews"></div>
+
+                <div class="no-print" style="margin-bottom: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="saveTeacherGrades()">Simpan Nilai Uraian & Perbarui Nilai Akhir</button>
+                </div>
+
+                <h3 style="color: var(--primary-dark); margin: 1.5rem 0 0.75rem;">Rekap Pilihan Ganda & Kunci Jawaban (No. 1 - 20)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tujuan Pembelajaran</th>
+                                <th>Jawaban Siswa</th>
+                                <th>Kunci</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-pg-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 SMA Negeri 29 Maluku Tengah • Aplikasi Asesmen Sumatif Akhir Semester (SAS) Geografi Kelas X (Offline Ready)
+    </footer>
+
+    <!-- Modal Konfirmasi / Dialog Kustom -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Konfirmasi</h3>
+            <div id="modal-body" style="color: var(--text-main); font-size: 0.95rem;"></div>
+            <div class="modal-actions" id="modal-actions"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast">Tersimpan otomatis</div>
+
+    <script>
+        /* =========================================================
+           DATA SOAL ASESMEN (20 PG + 5 URAIAN)
+           Hanya mengacu pada 3 Tujuan Pembelajaran:
+           TP 1: Mengidentifikasi jenis-jenis batuan dan proses pembentukannya (7 PG, 2 Uraian)
+           TP 2: Membedakan antara tenaga endogen dan tenaga eksogen (6 PG, 1 Uraian)
+           TP 3: Menjelaskan struktur batuan dalam pembentukan muka bumi (7 PG, 2 Uraian)
+           ========================================================= */
+        const questions = [
+            // --- TP 1: JENIS BATUAN & PROSES PEMBENTUKANNYA (7 PG) ---
+            {
+                id: 1, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Di wilayah lereng gunung api yang pernah mengalami letusan, ditemukan batuan berwarna hitam gelap, bertekstur sangat halus, dan tidak memiliki rongga karena lava membeku secara cepat di permukaan bumi. Berdasarkan proses pembentukannya, batuan tersebut termasuk jenis...',
+                options: [
+                    'Batuan beku dalam (plutonik)',
+                    'Batuan beku korok (hipabisal)',
+                    'Batuan beku luar (ekstrusif)',
+                    'Batuan sedimen klastik',
+                    'Batuan metamorf kontak'
+                ],
+                answer: 2 // C (index 2)
+            },
+            {
+                id: 2, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Perhatikan ciri-ciri batuan berikut: (1) tersusun atas lapisan-lapisan (berlapis), (2) sering ditemukan fosil organisme purba, (3) terbentuk dari hasil pelapukan dan pengendapan. Batuan yang memiliki ciri tersebut adalah...',
+                options: [
+                    'Batuan granit',
+                    'Batuan basalt',
+                    'Batuan obsidian',
+                    'Batuan sedimen',
+                    'Batuan marmer'
+                ],
+                answer: 3 // D
+            },
+            {
+                id: 3, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Batu marmer yang sering dimanfaatkan sebagai bahan bangunan dan lantai mewah terbentuk dari batu gamping (kapur) yang mengalami perubahan akibat pengaruh...',
+                options: [
+                    'Pendinginan magma di bawah permukaan bumi',
+                    'Suhu dan tekanan tinggi dalam jangka waktu lama',
+                    'Pelapukan mekanik oleh perubahan suhu siang dan malam',
+                    'Pengendapan material kapur di dasar laut dangkal',
+                    'Pengikisan oleh arus sungai dan angin kencang'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 4, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Di daerah pesisir Kepulauan Maluku banyak ditemukan hamparan pasir dan kerikil yang telah memadat selama jutaan tahun menjadi batuan konglomerat. Berdasarkan tenaga pengangkutnya, batuan konglomerat tersebut termasuk batuan sedimen...',
+                options: [
+                    'Akuatik (air)',
+                    'Aeolis (angin)',
+                    'Glasial (es)',
+                    'Organik (makhluk hidup)',
+                    'Kimiawi (pelarutan)'
+                ],
+                answer: 0 // A
+            },
+            {
+                id: 5, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Pada siklus batuan, perubahan dari batuan sedimen menjadi magma kembali dapat terjadi secara langsung apabila batuan sedimen tersebut mengalami proses...',
+                options: [
+                    'Pelapukan dan erosi',
+                    'Pendinginan dan kristalisasi',
+                    'Pemadatan dan sementasi',
+                    'Peleburan (pelelehan) akibat suhu sangat tinggi',
+                    'Pengendapan di dasar cekungan laut'
+                ],
+                answer: 3 // D
+            },
+            {
+                id: 6, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Mengapa batu granit memiliki ukuran kristal mineral yang besar dan terlihat jelas oleh mata telanjang dibandingkan dengan batu basalt?',
+                options: [
+                    'Karena granit membeku sangat cepat di udara terbuka',
+                    'Karena granit membeku secara lambat jauh di dalam kerak bumi',
+                    'Karena granit terbentuk dari sisa-sisa cangkang hewan laut',
+                    'Karena granit mengalami pelarutan oleh air hujan',
+                    'Karena granit terbawa arus sungai dalam jarak yang sangat jauh'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 7, type: 'pg', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Contoh pasangan batuan metamorf dan batuan asalnya yang tepat di bawah ini adalah...',
+                options: [
+                    'Batu apung berasal dari batu pasir',
+                    'Batu sabak (slate) berasal dari batu serpih/lempung',
+                    'Batu konglomerat berasal dari batu granit',
+                    'Batu gamping berasal dari batu basalt',
+                    'Batu obsidian berasal dari batu marmer'
+                ],
+                answer: 1 // B
+            },
+
+            // --- TP 2: TENAGA ENDOGEN DAN EKSOGEN (6 PG) ---
+            {
+                id: 8, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Perbedaan mendasar antara tenaga endogen dan tenaga eksogen dalam membentuk relief muka bumi adalah...',
+                options: [
+                    'Tenaga endogen bersifat merusak, sedangkan tenaga eksogen bersifat membangun',
+                    'Tenaga endogen berasal dari luar bumi, sedangkan tenaga eksogen berasal dari dalam bumi',
+                    'Tenaga endogen bersifat membangun (membentuk relief baru), sedangkan tenaga eksogen bersifat merusak/meratakan relief',
+                    'Tenaga endogen hanya terjadi di dasar laut, sedangkan eksogen hanya terjadi di daratan',
+                    'Tenaga endogen disebabkan oleh angin dan air, sedangkan eksogen disebabkan oleh magma'
+                ],
+                answer: 2 // C
+            },
+            {
+                id: 9, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Peristiwa naiknya sebagian daratan pulau sehingga garis pantai lama tampak lebih tinggi dari permukaan laut saat ini merupakan contoh gerakan tektonisme jenis...',
+                options: [
+                    'Orogenesa',
+                    'Epirogenesa negatif',
+                    'Epirogenesa positif',
+                    'Vulkanisme intrusif',
+                    'Seisme tektonik'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 10, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Wilayah Maluku dan sebagian besar kepulauan Indonesia sering mengalami gempa bumi tektonik. Faktor utama penyebab terjadinya fenomena tersebut adalah...',
+                options: [
+                    'Tingginya curah hujan sepanjang tahun di wilayah tropis',
+                    'Pergerakan dan tumbukan lempeng-lempeng tektonik kerak bumi',
+                    'Aktivitas pasang surut air laut yang sangat ekstrem',
+                    'Pengikisan tebing pantai oleh gelombang laut',
+                    'Erosi tanah di wilayah pegunungan yang gundul'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 11, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Aktivitas magma yang menyusup ke celah-celah lapisan batuan di bawah permukaan bumi dan membeku sebelum sempat mencapai permukaan disebut...',
+                options: [
+                    'Ekstrusi magma',
+                    'Erupsi eksplosif',
+                    'Intrusi magma',
+                    'Sedimentasi',
+                    'Abrasi'
+                ],
+                answer: 2 // C
+            },
+            {
+                id: 12, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Batu karang di tepi pantai yang terkikis terus-menerus oleh hantaman gelombang laut hingga membentuk gua pantai atau tebing curam merupakan contoh tenaga eksogen berupa...',
+                options: [
+                    'Pelapukan organik',
+                    'Erosi oleh air sungai',
+                    'Abrasi (erosi oleh gelombang laut)',
+                    'Deflasi (erosi oleh angin)',
+                    'Sedimentasi marine'
+                ],
+                answer: 2 // C
+            },
+            {
+                id: 13, type: 'pg', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Terbentuknya delta di muara sungai terjadi karena arus sungai melemah saat memasuki laut sehingga material lumpur dan pasir yang dibawa mengalami proses...',
+                options: [
+                    'Pelapukan kimiawi',
+                    'Pengikisan (erosi)',
+                    'Pengendapan (sedimentasi)',
+                    'Pengangkatan tektonik',
+                    'Pelelehan magma'
+                ],
+                answer: 2 // C
+            },
+
+            // --- TP 3: STRUKTUR BATUAN DALAM PEMBENTUKAN MUKA BUMI (7 PG) ---
+            {
+                id: 14, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Struktur lipatan pada lapisan batuan sedimen umumnya terbentuk akibat adanya tenaga tektonik yang bersifat...',
+                options: [
+                    'Tarikan (tensi) secara vertikal',
+                    'Tekanan horizontal (kompresi) pada lapisan batuan yang lentur',
+                    'Getaran gelombang gempa secara mendadak',
+                    'Pelarutan kapur oleh air tanah',
+                    'Pendinginan lava di permukaan bumi'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 15, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Pada suatu struktur lipatan batuan yang membentang di permukaan bumi, bagian punggung atau puncak lipatan yang melengkung ke atas disebut...',
+                options: [
+                    'Sinklin',
+                    'Antiklin',
+                    'Graben',
+                    'Horst',
+                    'Sesar'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 16, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Apabila tekanan tenaga tektonik bekerja sangat kuat pada lapisan batuan yang keras dan bersifat kaku (getas), maka lapisan batuan tersebut akan retak dan bergeser membentuk struktur...',
+                options: [
+                    'Lipatan tegak',
+                    'Patahan atau sesar',
+                    'Stalaktit dan stalagmit',
+                    'Delta sungai',
+                    'Gumuk pasir'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 17, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Pada bentang alam hasil patahan, bagian blok batuan yang posisinya lebih rendah atau turun di antara dua bagian yang lebih tinggi disebut...',
+                options: [
+                    'Horst',
+                    'Antiklin',
+                    'Graben (slenk)',
+                    'Sinklinorium',
+                    'Punggung laut'
+                ],
+                answer: 2 // C
+            },
+            {
+                id: 18, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Salah satu contoh nyata fenomena struktur patahan (sesar) mendatar aktif yang sangat panjang dan memengaruhi bentuk permukaan bumi di Indonesia adalah...',
+                options: [
+                    'Dataran tinggi Dieng di Jawa Tengah',
+                    'Sesar Semangko (Patahan Besar Sumatra)',
+                    'Delta Sungai Mahakam di Kalimantan Timur',
+                    'Pantai Parangtritis di Yogyakarta',
+                    'Gua Karst di Gunungkidul'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 19, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Mengapa daerah lipatan (pegunungan lipatan) sering kali memanjang sejajar dengan batas tumbukan lempeng?',
+                options: [
+                    'Karena arus laut membentuk endapan pasir yang sejajar pantai',
+                    'Karena gaya tekan lempeng mendorong lapisan batuan secara merata dari arah berlawanan',
+                    'Karena angin muson mengikis batuan pada satu arah saja',
+                    'Karena gunung api hanya meletus di tengah daratan',
+                    'Karena air hujan melarutkan batuan secara horizontal'
+                ],
+                answer: 1 // B
+            },
+            {
+                id: 20, type: 'pg', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Perbedaan antara sinklin dan graben pada bentang alam muka bumi adalah...',
+                options: [
+                    'Sinklin terbentuk akibat patahan, sedangkan graben akibat lipatan',
+                    'Sinklin adalah bagian lembah lipatan, sedangkan graben adalah bagian blok patahan yang turun',
+                    'Sinklin selalu berada di dasar laut, sedangkan graben hanya di puncak gunung',
+                    'Sinklin disebabkan tenaga eksogen, sedangkan graben disebabkan tenaga endogen',
+                    'Sinklin tersusun dari magma, sedangkan graben tersusun dari es'
+                ],
+                answer: 1 // B
+            },
+
+            // --- 5 SOAL URAIAN ---
+            {
+                id: 21, type: 'essay', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Jelaskan perbedaan proses pembentukan antara batuan beku, batuan sedimen, dan batuan metamorf! Berikan masing-masing 1 contoh batuannya!',
+                rubric: 'Skor 5 jika menjelaskan ketiga proses dengan benar (beku = pendinginan magma/lava; sedimen = pelapukan/pengendapan/pemadatan; metamorf = perubahan akibat suhu & tekanan tinggi) beserta masing-masing 1 contoh yang tepat (mis. granit/basalt, batu pasir/gamping, marmer/sabak).'
+            },
+            {
+                id: 22, type: 'essay', tp: 'TP 1: Jenis batuan dan proses pembentukannya',
+                text: 'Uraikan secara singkat bagaimana tahapan siklus batuan sehingga suatu batuan beku dapat berubah menjadi batuan sedimen lalu berubah menjadi batuan metamorf!',
+                rubric: 'Skor 5 jika menguraikan alur secara runtut: batuan beku mengalami pelapukan & erosi → terangkut & mengendap (sedimentasi) serta memadat → batuan sedimen → mengalami panas & tekanan tinggi → batuan metamorf.'
+            },
+            {
+                id: 23, type: 'essay', tp: 'TP 2: Tenaga endogen dan tenaga eksogen',
+                text: 'Bandingkan tenaga endogen dan tenaga eksogen dari segi sumber tenaga dan sifat pengaruhnya terhadap bentuk muka bumi, serta berikan masing-masing 2 contoh peristiwanya di Indonesia!',
+                rubric: 'Skor 5 jika membedakan sumber (dalam vs luar bumi), sifat (membangun vs merusak/meratakan), dan memberi 2 contoh tepat masing-masing (mis. endogen: tektonisme, vulkanisme, gempa; eksogen: pelapukan, erosi, abrasi, sedimentasi).'
+            },
+            {
+                id: 24, type: 'essay', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Jelaskan bagaimana proses terbentuknya struktur lipatan (antiklin dan sinklin) serta pengaruhnya terhadap bentuk permukaan bumi!',
+                rubric: 'Skor 5 jika menjelaskan tekanan horizontal/kompresi pada batuan lentur → membentuk lengkungan ke atas (antiklin/punggung/pegunungan) dan lengkungan ke bawah (sinklin/lembah).'
+            },
+            {
+                id: 25, type: 'essay', tp: 'TP 3: Struktur batuan dalam pembentukan muka bumi',
+                text: 'Mengapa lapisan batuan di bumi ada yang mengalami patahan (sesar) sehingga membentuk horst dan graben? Jelaskan pengertian horst dan graben!',
+                rubric: 'Skor 5 jika menjelaskan tekanan/tarikan tektonik kuat pada batuan kaku/keras sehingga patah dan bergeser; horst = blok batuan yang terangkat/lebih tinggi; graben = blok batuan yang turun/lebih rendah.'
+            }
+        ];
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const STORAGE_KEY = 'sas_geografi_x_sman29malteng_v1';
+        const TEACHER_PIN = '2929'; // PIN sederhana untuk memisahkan akses siswa & guru
+
+        // State Aplikasi
+        let state = {
+            identity: { name: '', className: '', absent: '' },
+            answers: {},         // { questionId: indexOrString }
+            teacherScores: {},   // { 21: 0..5, ... }
+            currentIdx: 0,
+            timeLeft: 90 * 60,   // 90 menit dalam detik
+            started: false,
+            finished: false
+        };
+
+        let timerInterval = null;
+
+        // Muat data dari localStorage saat halaman dibuka
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                    document.getElementById('student-name').value = state.identity.name || '';
+                    document.getElementById('student-class').value = state.identity.className || '';
+                    document.getElementById('student-absent').value = state.identity.absent || '';
+                }
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Gagal menyimpan data:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // Navigasi Antar Bagian
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            const target = document.getElementById(`section-${name}`);
+            if (target) target.classList.add('active');
+            
+            const navBtn = document.getElementById(`nav-${name}`);
+            if (navBtn) navBtn.classList.add('active');
+
+            if (name === 'result') renderResultPage();
+            if (name === 'teacher') renderTeacherPanel();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToExam() {
+            if (state.finished) {
+                showSection('result');
+                showToast('Anda sudah menyelesaikan asesmen.');
+                return;
+            }
+            if (!state.identity.name || !state.identity.className || !state.identity.absent) {
+                showSection('identity');
+                showToast('Silakan isi identitas peserta terlebih dahulu.');
+                return;
+            }
+            startTimer();
+            renderQuestion();
+            showSection('exam');
+        }
+
+        // Submit Form Identitas
+        function startExamFromForm(e) {
+            e.preventDefault();
+            if (state.finished) {
+                showModal('Informasi', 'Asesmen pada perangkat ini sudah selesai dikerjakan. Silakan lihat halaman Hasil atau minta guru untuk mereset data.', [
+                    { text: 'Lihat Hasil', class: 'btn-primary', onClick: () => { closeModal(); showSection('result'); } }
+                ]);
+                return;
+            }
+            state.identity.name = document.getElementById('student-name').value.trim();
+            state.identity.className = document.getElementById('student-class').value.trim();
+            state.identity.absent = document.getElementById('student-absent').value.trim();
+            state.started = true;
+            saveState();
+
+            document.getElementById('exam-student-info').textContent = `${state.identity.name} (${state.identity.className} / Absen ${state.identity.absent})`;
+            startTimer();
+            renderQuestion();
+            showSection('exam');
+        }
+
+        // Timer 90 Menit
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (state.finished) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                state.timeLeft--;
+                if (state.timeLeft <= 0) {
+                    state.timeLeft = 0;
+                    saveState();
+                    updateTimerDisplay();
+                    clearInterval(timerInterval);
+                    finishExam(true);
+                    return;
+                }
+                if (state.timeLeft % 5 === 0) saveState();
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(state.timeLeft / 60);
+            const s = state.timeLeft % 60;
+            const display = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = display;
+            const box = document.getElementById('timer-box');
+            if (state.timeLeft <= 300) box.classList.add('urgent');
+            else box.classList.remove('urgent');
+        }
+
+        // Render Soal Aktif & Navigasi Nomor
+        function renderQuestion() {
+            const q = questions[state.currentIdx];
+            document.getElementById('exam-student-info').textContent = `${state.identity.name} (${state.identity.className} / Absen ${state.identity.absent})`;
+            document.getElementById('q-number-badge').textContent = `Soal No. ${q.id}`;
+            document.getElementById('q-type-badge').textContent = q.type === 'pg' ? 'Pilihan Ganda' : 'Soal Uraian';
+            document.getElementById('q-topic-label').textContent = q.tp;
+            document.getElementById('q-text').textContent = q.text;
+
+            const optsContainer = document.getElementById('q-options');
+            const essayContainer = document.getElementById('q-essay-container');
+
+            if (q.type === 'pg') {
+                optsContainer.style.display = 'grid';
+                essayContainer.style.display = 'none';
+                optsContainer.innerHTML = '';
+                q.options.forEach((opt, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'option-item' + (state.answers[q.id] === i ? ' selected' : '');
+                    div.onclick = () => selectOption(q.id, i);
+                    div.innerHTML = `
+                        <div class="option-letter">${letters[i]}</div>
+                        <div class="option-text">${opt}</div>
+                    `;
+                    optsContainer.appendChild(div);
+                });
+            } else {
+                optsContainer.style.display = 'none';
+                essayContainer.style.display = 'block';
+                document.getElementById('q-essay-input').value = state.answers[q.id] || '';
+            }
+
+            document.getElementById('btn-prev').disabled = state.currentIdx === 0;
+            document.getElementById('btn-next').disabled = state.currentIdx === questions.length - 1;
+            renderNavGrid();
+        }
+
+        function selectOption(qId, optIndex) {
+            state.answers[qId] = optIndex;
+            saveState();
+            renderQuestion();
+            showToast('Jawaban tersimpan otomatis');
+        }
+
+        function saveEssayAnswer() {
+            const q = questions[state.currentIdx];
+            state.answers[q.id] = document.getElementById('q-essay-input').value;
+            saveState();
+            renderNavGrid();
+        }
+
+        function prevQuestion() {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIdx < questions.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            state.currentIdx = idx;
+            renderQuestion();
+        }
+
+        function isAnswered(q) {
+            const val = state.answers[q.id];
+            if (q.type === 'pg') return val !== undefined && val !== null;
+            return typeof val === 'string' && val.trim().length > 0;
+        }
+
+        function renderNavGrid() {
+            const pgGrid = document.getElementById('pg-nav-grid');
+            const essayGrid = document.getElementById('essay-nav-grid');
+            pgGrid.innerHTML = '';
+            essayGrid.innerHTML = '';
+
+            let count = 0;
+            questions.forEach((q, idx) => {
+                const answered = isAnswered(q);
+                if (answered) count++;
+                const btn = document.createElement('button');
+                btn.className = 'num-btn' + (answered ? ' answered' : '') + (idx === state.currentIdx ? ' current' : '');
+                btn.textContent = q.id;
+                btn.onclick = () => jumpToQuestion(idx);
+                if (q.type === 'pg') pgGrid.appendChild(btn);
+                else essayGrid.appendChild(btn);
+            });
+            document.getElementById('answered-count').textContent = count;
+        }
+
+        // Konfirmasi & Akhiri Asesmen
+        function confirmFinishExam() {
+            const answeredCount = questions.filter(isAnswered).length;
+            const unanswered = questions.length - answeredCount;
+            const msg = unanswered > 0
+                ? `Anda telah menjawab <strong>${answeredCount}</strong> dari 25 soal. Masih ada <strong>${unanswered} soal</strong> yang belum dijawab. Apakah Anda yakin ingin mengakhiri asesmen?`
+                : `Seluruh <strong>25 soal</strong> telah Anda jawab. Apakah Anda yakin ingin mengakhiri asesmen sekarang?`;
+
+            showModal('Konfirmasi Selesai Asesmen', msg, [
+                { text: 'Periksa Kembali', class: 'btn-outline', onClick: closeModal },
+                { text: 'Ya, Selesai', class: 'btn-danger', onClick: () => { closeModal(); finishExam(false); } }
+            ]);
+        }
+
+        function finishExam(byTimeout) {
+            state.finished = true;
+            if (timerInterval) clearInterval(timerInterval);
+            saveState();
+            showSection('result');
+            if (byTimeout) {
+                showModal('Waktu Habis', 'Waktu pengerjaan 90 menit telah berakhir. Seluruh jawaban Anda yang tersimpan otomatis telah diproses.', [
+                    { text: 'Lihat Hasil', class: 'btn-primary', onClick: closeModal }
+                ]);
+            }
+        }
+
+        // Perhitungan Skor
+        function calculateScores() {
+            let correct = 0;
+            let wrong = 0;
+            let answeredTotal = 0;
+
+            questions.forEach(q => {
+                if (isAnswered(q)) answeredTotal++;
+                if (q.type === 'pg') {
+                    if (state.answers[q.id] === q.answer) correct++;
+                    else if (isAnswered(q)) wrong++;
+                }
+            });
+
+            const pgScore = correct * 3.75;
+            const essayIds = [21, 22, 23, 24, 25];
+            let essayGradedCount = 0;
+            let essayScore = 0;
+            essayIds.forEach(id => {
+                if (state.teacherScores[id] !== undefined && state.teacherScores[id] !== '') {
+                    essayGradedCount++;
+                    essayScore += Number(state.teacherScores[id]);
+                }
+            });
+
+            const allEssayGraded = essayGradedCount === essayIds.length;
+            const finalScore = allEssayGraded ? (pgScore + essayScore) : null;
+
+            return { correct, wrong, answeredTotal, pgScore, essayScore, allEssayGraded, finalScore };
+        }
+
+        // Halaman Hasil Siswa
+        function renderResultPage() {
+            const empty = document.getElementById('result-empty');
+            const content = document.getElementById('result-content');
+            const badge = document.getElementById('result-status-badge');
+
+            if (!state.finished) {
+                empty.style.display = 'block';
+                content.style.display = 'none';
+                badge.textContent = 'Belum Selesai';
+                badge.style.background = '#fef3c7';
+                badge.style.color = '#92400e';
+                return;
+            }
+
+            empty.style.display = 'none';
+            content.style.display = 'block';
+            const sc = calculateScores();
+
+            badge.textContent = sc.allEssayGraded ? 'Selesai & Dinilai' : 'Menunggu Penilaian Uraian';
+            badge.style.background = sc.allEssayGraded ? 'var(--secondary-light)' : '#dbeafe';
+            badge.style.color = sc.allEssayGraded ? 'var(--secondary-dark)' : 'var(--primary-dark)';
+
+            document.getElementById('res-name').textContent = state.identity.name || '-';
+            document.getElementById('res-class').textContent = state.identity.className || '-';
+            document.getElementById('res-absent').textContent = state.identity.absent || '-';
+            document.getElementById('res-answered').textContent = `${sc.answeredTotal} dari 25 soal`;
+            document.getElementById('res-status').textContent = sc.allEssayGraded
+                ? 'Selesai (Nilai Akhir Sudah Lengkap)'
+                : 'Selesai Dikerjakan (Menunggu Penilaian Uraian oleh Guru)';
+
+            document.getElementById('res-pg-bs').textContent = `${sc.correct} Benar / ${sc.wrong} Salah`;
+            document.getElementById('res-pg-score').textContent = sc.pgScore.toFixed(2).replace(/\.00$/, '');
+            document.getElementById('res-essay-score').textContent = sc.allEssayGraded ? `${sc.essayScore} / 25` : 'Menunggu Guru';
+            document.getElementById('res-final-score').textContent = sc.allEssayGraded ? sc.finalScore.toFixed(2).replace(/\.00$/, '') : 'Sementara';
+        }
+
+        // Akses Mode Guru (dengan PIN)
+        function openTeacherModal() {
+            const bodyHTML = `
+                <p style="margin-bottom: 0.75rem;">Masukkan PIN Guru untuk membuka pemeriksaan uraian, kunci jawaban, dan rekap nilai.</p>
+                <input type="password" id="teacher-pin-input" class="form-control" placeholder="PIN Guru (Default: 2929)">
+                <p id="pin-error" style="color: var(--danger); font-size: 0.85rem; margin-top: 0.5rem; display: none;">PIN salah. Silakan coba lagi.</p>
+            `;
+            showModal('Akses Mode Guru', bodyHTML, [
+                { text: 'Batal', class: 'btn-outline', onClick: closeModal },
+                { text: 'Masuk', class: 'btn-secondary', onClick: () => {
+                    const pin = document.getElementById('teacher-pin-input').value;
+                    if (pin === TEACHER_PIN) {
+                        closeModal();
+                        showSection('teacher');
+                    } else {
+                        document.getElementById('pin-error').style.display = 'block';
+                    }
+                }}
+            ]);
+            setTimeout(() => {
+                const inp = document.getElementById('teacher-pin-input');
+                if (inp) inp.focus();
+            }, 100);
+        }
+
+        function renderTeacherPanel() {
+            const sc = calculateScores();
+            document.getElementById('t-student-name').textContent = state.identity.name
+                ? `${state.identity.name} (${state.identity.className})`
+                : 'Belum Ada Peserta';
+            document.getElementById('t-pg-score').textContent = sc.pgScore.toFixed(2).replace(/\.00$/, '');
+            document.getElementById('t-essay-score').textContent = `${sc.essayScore} / 25`;
+            document.getElementById('t-final-score').textContent = (sc.pgScore + sc.essayScore).toFixed(2).replace(/\.00$/, '');
+
+            // Render Uraian
+            const essayContainer = document.getElementById('teacher-essay-reviews');
+            essayContainer.innerHTML = '';
+            questions.filter(q => q.type === 'essay').forEach(q => {
+                const ans = state.answers[q.id] || '(Peserta tidak menjawab)';
+                const savedScore = state.teacherScores[q.id] !== undefined ? state.teacherScores[q.id] : '';
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                div.innerHTML = `
+                    <div style="font-weight: 700; color: var(--primary-dark); margin-bottom: 0.4rem;">Soal Uraian No. ${q.id} <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-muted);">(${q.tp})</span></div>
+                    <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">${q.text}</p>
+                    <div class="rubric-box"><strong>Pedoman/Rubrik:</strong> ${q.rubric}</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Jawaban Peserta:</div>
+                    <div class="student-ans-box">${escapeHtml(ans)}</div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                        <label for="score-q-${q.id}" style="font-weight: 600; font-size: 0.9rem;">Berikan Skor (0 - 5):</label>
+                        <select id="score-q-${q.id}" class="form-control" style="width: 110px; padding: 0.45rem;">
+                            <option value="">-- Pilih --</option>
+                            <option value="0" ${savedScore === 0 ? 'selected' : ''}>0 poin</option>
+                            <option value="1" ${savedScore === 1 ? 'selected' : ''}>1 poin</option>
+                            <option value="2" ${savedScore === 2 ? 'selected' : ''}>2 poin</option>
+                            <option value="3" ${savedScore === 3 ? 'selected' : ''}>3 poin</option>
+                            <option value="4" ${savedScore === 4 ? 'selected' : ''}>4 poin</option>
+                            <option value="5" ${savedScore === 5 ? 'selected' : ''}>5 poin</option>
+                        </select>
+                    </div>
+                `;
+                essayContainer.appendChild(div);
+            });
+
+            // Render Tabel PG
+            const tbody = document.getElementById('teacher-pg-table');
+            tbody.innerHTML = '';
+            questions.filter(q => q.type === 'pg').forEach(q => {
+                const sIdx = state.answers[q.id];
+                const sLetter = sIdx !== undefined ? letters[sIdx] : '-';
+                const kLetter = letters[q.answer];
+                const isRight = sIdx === q.answer;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${q.id}</strong></td>
+                    <td>${q.tp}</td>
+                    <td>${sLetter}</td>
+                    <td><strong>${kLetter}</strong></td>
+                    <td style="font-weight: 700; color: ${isRight ? 'var(--secondary-dark)' : 'var(--danger)'};">${isRight ? 'Benar (+3,75)' : 'Salah (0)'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveTeacherGrades() {
+            [21, 22, 23, 24, 25].forEach(id => {
+                const val = document.getElementById(`score-q-${id}`).value;
+                if (val !== '') state.teacherScores[id] = Number(val);
+            });
+            saveState();
+            renderTeacherPanel();
+            showToast('Nilai uraian berhasil disimpan!');
+        }
+
+        // Ekspor CSV (Offline)
+        function exportToCSV() {
+            const sc = calculateScores();
+            const rows = [
+                ['Nama Peserta', 'Kelas', 'No Absen', 'Status', 'PG Benar', 'PG Salah', 'Skor PG', 'Skor Uraian', 'Nilai Akhir'],
+                [
+                    state.identity.name || '-',
+                    state.identity.className || '-',
+                    state.identity.absent || '-',
+                    state.finished ? 'Selesai' : 'Belum Selesai',
+                    sc.correct,
+                    sc.wrong,
+                    sc.pgScore.toFixed(2),
+                    sc.allEssayGraded ? sc.essayScore : 'Belum Dinilai',
+                    sc.allEssayGraded ? sc.finalScore.toFixed(2) : (sc.pgScore + sc.essayScore).toFixed(2) + ' (Sementara)'
+                ],
+                [],
+                ['No Soal', 'Jenis', 'Jawaban Peserta', 'Kunci/Rubrik', 'Skor Guru (Uraian)']
+            ];
+
+            questions.forEach(q => {
+                let sAns = '';
+                let key = '';
+                let tScore = '';
+                if (q.type === 'pg') {
+                    sAns = state.answers[q.id] !== undefined ? letters[state.answers[q.id]] : '-';
+                    key = letters[q.answer];
+                    tScore = state.answers[q.id] === q.answer ? '3.75' : '0';
+                } else {
+                    sAns = (state.answers[q.id] || '-').replace(/"/g, '""');
+                    key = 'Dinilai Manual';
+                    tScore = state.teacherScores[q.id] !== undefined ? state.teacherScores[q.id] : 'Menunggu';
+                }
+                rows.push([q.id, q.type.toUpperCase(), sAns, key, tScore]);
+            });
+
+            const csvContent = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (state.identity.name || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
+            a.href = url;
+            a.download = `Hasil_SAS_Geografi_${safeName}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diekspor!');
+        }
+
+        function confirmResetAll() {
+            showModal('Reset Data Peserta', 'Apakah Anda yakin ingin menghapus seluruh jawaban, identitas, dan nilai saat ini agar perangkat dapat digunakan peserta lain?', [
+                { text: 'Batal', class: 'btn-outline', onClick: closeModal },
+                { text: 'Ya, Reset Semua', class: 'btn-danger', onClick: () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    if (timerInterval) clearInterval(timerInterval);
+                    state = {
+                        identity: { name: '', className: '', absent: '' },
+                        answers: {},
+                        teacherScores: {},
+                        currentIdx: 0,
+                        timeLeft: 90 * 60,
+                        started: false,
+                        finished: false
+                    };
+                    document.getElementById('student-name').value = '';
+                    document.getElementById('student-class').value = '';
+                    document.getElementById('student-absent').value = '';
+                    closeModal();
+                    showSection('home');
+                    showToast('Data berhasil direset.');
+                }}
+            ]);
+        }
+
+        // Utility Modal
+        function showModal(title, bodyHTML, actions) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHTML;
+            const actDiv = document.getElementById('modal-actions');
+            actDiv.innerHTML = '';
+            actions.forEach(a => {
+                const btn = document.createElement('button');
+                btn.className = `btn ${a.class}`;
+                btn.textContent = a.text;
+                btn.onclick = a.onClick;
+                actDiv.appendChild(btn);
+            });
+            document.getElementById('modal-overlay').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('show');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            loadState();
+        };
+    </script>
+</body>
+</html>
